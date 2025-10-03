@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İngilizce Pratik</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #1e88e5;
+            color: #fff;
+        }
+        button:hover {
+            background-color: #1565c0;
+        }
+        #englishText, #turkishText {
+            margin-top: 20px;
+            max-width: 90%;
+            text-align: center;
+            line-height: 1.5;
+        }
+        #turkishText {
+            color: #ffeb3b;
+        }
+    </style>
+</head>
+<body>
+    <h1>İngilizce Pratik</h1>
+    <div>
+        <button onclick="showText('easy')">Easy</button>
+        <button onclick="showText('medium')">Medium</button>
+        <button onclick="showText('hard')">Hard</button>
+    </div>
+    <div id="englishText"></div>
+    <div id="turkishText"></div>
+
+    <script>
+        const texts = {
+            easy: [
+                {en: "I like to eat pizza.", tr: "Pizza yemeyi severim."},
+                {en: "She is my friend.", tr: "O benim arkadaşım."},
+                {en: "The sun is bright.", tr: "Güneş parlaktır."}
+            ],
+            medium: [
+                {en: "I have been learning English for two years.", tr: "İki yıldır İngilizce öğreniyorum."},
+                {en: "He doesn’t like going to the cinema alone.", tr: "O, sinemaya yalnız gitmeyi sevmiyor."},
+                {en: "We should try to solve this problem together.", tr: "Bu problemi birlikte çözmeye çalışmalıyız."}
+            ],
+            hard: [
+                {en: "Despite the heavy rain, the match continued without interruption.", tr: "Şiddetli yağmura rağmen maç kesintisiz devam etti."},
+                {en: "She managed to complete the project before the deadline despite numerous obstacles.", tr: "Birçok engel olmasına rağmen projeyi teslim tarihinden önce tamamlamayı başardı."},
+                {en: "Understanding the complexities of human behavior requires patience and observation.", tr: "İnsan davranışlarının karmaşıklıklarını anlamak sabır ve gözlem gerektirir."}
+            ]
+        };
+
+        function showText(level) {
+            const randomIndex = Math.floor(Math.random() * texts[level].length);
+            document.getElementById("englishText").textContent = texts[level][randomIndex].en;
+            document.getElementById("turkishText").textContent = texts[level][randomIndex].tr;
+        }
+    </script>
+</body>
+</html>
